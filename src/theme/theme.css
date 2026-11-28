@@ -1,0 +1,18 @@
+/* Piste A · Le coin de page (réf. Gallimard) — variables de la piste */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+:root {
+  --ink: 30 30 30; --muted: 95 89 83; --accent: 27 79 156; --accent-2: 242 194 48;
+  --bg: 255 255 255; --bg-alt: 243 235 221; --line: 228 221 208; --dark: 43 40 38;
+  --font-head: 'Barlow Condensed', system-ui, sans-serif; --font-body: 'Source Serif 4', Georgia, serif; --radius: 6px;
+}
+h1, h2, h3 { font-weight: 800; }
+.btn { font-size: 18px; }
+/* Le coin de page corné, signature de la piste */
+.corner::after { content: ""; position: absolute; top: 0; right: 0; width: 170px; height: 170px; background: linear-gradient(225deg, #fff 50%, rgb(var(--bg-alt)) 50%); box-shadow: -10px 10px 24px rgba(0,0,0,.25); }
+@media (max-width: 768px) { .corner::after { width: 80px; height: 80px; } }
+.page-head { background: rgb(var(--bg-alt)); border: 0; }
+.page-head h1 { color: rgb(var(--accent)); font-weight: 800; }
+.book-card .cover { box-shadow: 0 1px 0 #e7e2d8, 6px 10px 22px rgba(20,20,20,.18); }
+.cover-type[data-rayon="jeunesse"] { background: rgb(var(--accent-2)); color: rgb(var(--ink)); }
+.cover-type[data-rayon="romans"], .cover-type[data-rayon="recueils-de-nouvelles"] { background: #7A1E2B; }
+.cover-type[data-rayon="education"] { background: #2F8F5B; }
