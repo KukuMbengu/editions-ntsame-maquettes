@@ -7,8 +7,8 @@
   html { scroll-behavior: smooth; }
   body { @apply bg-paper font-body text-[17px] leading-relaxed text-ink antialiased; }
   h1, h2, h3 { @apply font-head leading-[1.08]; text-wrap: balance; }
-  h2 { @apply mb-4 text-3xl md:text-[40px]; }
-  h3 { @apply mb-2 text-xl; }
+  h2 { @apply mb-4; font-size: clamp(28px, 3vw, 40px); }
+  h3 { @apply mb-2; font-size: 1.25rem; }
   a { @apply text-accent; }
   :focus-visible { outline: 3px solid rgb(var(--accent-2)); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
