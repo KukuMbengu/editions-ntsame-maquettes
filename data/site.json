@@ -1,0 +1,196 @@
+{
+  "nom": "Les Éditions NTSAME",
+  "signature": "Édition · Impression · Diffusion",
+  "devise": "Le livre de qualité à petit prix",
+  "uploads": "https://leseditionsntsame.ga/wp-content/uploads/",
+  "contact": {
+    "telephones": ["+241 077 752 146", "+241 066 847 341"],
+    "email": "leseditionsntsame10@gmail.com",
+    "adresse": "Quartier Nzeng-Ayong, 350 Cité des Ambassadeurs, Libreville",
+    "horaires": [["Lundi – vendredi", "8 h 30 – 17 h 00"], ["Samedi", "Fermé"], ["Dimanche", "Fermé"]],
+    "reseaux": [["Facebook", "https://www.facebook.com/"], ["Instagram", "https://www.instagram.com/"]]
+  },
+  "chiffres": [["70+", "auteurs publiés"], ["250+", "ouvrages édités"], ["150 M", "de droits d'auteur distribués"], ["2010", "année de création"]],
+
+  "rayons": [
+    {"slug": "romans", "nom": "Romans", "groupe": "litterature"},
+    {"slug": "jeunesse", "nom": "Jeunesse", "groupe": "litterature"},
+    {"slug": "poesies", "nom": "Poésie", "groupe": "litterature"},
+    {"slug": "recueils-de-nouvelles", "nom": "Recueils de nouvelles", "groupe": "litterature"},
+    {"slug": "theatre", "nom": "Théâtre", "groupe": "litterature"},
+    {"slug": "biographie", "nom": "Biographie", "groupe": "essais"},
+    {"slug": "culture", "nom": "Culture", "groupe": "essais"},
+    {"slug": "dictionnaires", "nom": "Dictionnaires", "groupe": "essais"},
+    {"slug": "diplomatie", "nom": "Diplomatie", "groupe": "essais"},
+    {"slug": "droit", "nom": "Droit", "groupe": "essais"},
+    {"slug": "economie", "nom": "Économie", "groupe": "essais"},
+    {"slug": "medecine", "nom": "Médecine", "groupe": "essais"},
+    {"slug": "politique", "nom": "Politique", "groupe": "essais"},
+    {"slug": "profils-litteraires", "nom": "Profils littéraires", "groupe": "essais"},
+    {"slug": "religion", "nom": "Religion", "groupe": "essais"},
+    {"slug": "revues-scientifiques", "nom": "Revues scientifiques", "groupe": "essais"}
+  ],
+
+  "nouveautes": ["Divassa à Maghandi", "Tifar veut être un léopard", "Dictionnaire bilingue Français - Gisir et Gisir - Français", "Et si les mots avaient une âme…"],
+
+  "education": {
+    "intro": "Manuels conformes aux programmes officiels du Gabon, cahiers d'exercices, parascolaire et fournitures pour le primaire et le collège.",
+    "concorde": {
+      "titre": "Collection Concorde — 6e",
+      "texte": "La nouvelle série de manuels pour la 6e, conçue en conformité avec les nouveaux programmes officiels du Ministère de l'Éducation nationale du Gabon et la réforme de l'Approche Par Compétences (APC). Cinq manuels : mathématiques, sciences de la vie et de la Terre, anglais, histoire-géographie et français.",
+      "img": "2025/06/Affiche-avec-prix-CONCORDE-min-scaled.png"
+    },
+    "collections": [
+      {"nom": "Collection Excellent — Mon cahier de situations-cibles", "note": "", "items": [
+        ["1re année · Français", "2024/03/FRS-1ereA.jpg", ""], ["1re année · Éveil", "2024/03/EDM-1ereA.jpg", ""], ["1re année · Mathématiques", "2024/03/Maths-1ereA.jpg", ""],
+        ["2e année · Français", "2024/03/FRS-2emeA.jpg", ""], ["2e année · Éveil", "2024/03/EDM-2emeA.jpg", ""], ["2e année · Mathématiques", "2024/03/Maths-2emeA.jpg", ""],
+        ["3e année · Français", "2024/03/FRS-3eme-A.jpg", ""], ["3e année · Éveil", "2025/02/Edm-3eA.png", ""], ["3e année · Mathématiques", "2024/03/Maths-3eme-A.jpg", ""],
+        ["4e année · Français", "2025/02/Francais-4eA.png", ""], ["4e année · Éveil", "2025/02/EDM-4eA.png", ""], ["4e année · Mathématiques", "2025/02/Maths-4eA.png", ""],
+        ["5e année · Français", "2025/02/Francais-5eA.png", ""], ["5e année · Éveil", "2025/02/EDM-5eA.png", ""], ["5e année · Mathématiques", "2025/02/Maths-5eA.png", ""]
+      ]},
+      {"nom": "Guides d'intégration (mathématiques, éveil, français)", "note": "", "items": [
+        ["1re année", "2024/03/Guide-1ereA-scaled.jpg", ""], ["2e année", "2024/03/Guide-2emeA.jpg", ""], ["3e année", "2024/03/Guide-3emeA.jpg", ""],
+        ["4e année", "2025/02/couverture-Guide-dIntegration-4e-annee-copie.png", ""], ["5e année", "2025/02/Guide-dintegration-5eme-annee.png", ""]
+      ]},
+      {"nom": "Collection KEVA", "note": "Cahier et corrigé vendus en lot : aucun lot ne peut être vendu séparément.", "items": [
+        ["Mon cahier d'orthographe · 1re année", "2024/03/Cahier-orthographe-1ereA.jpg", "5700 FCFA"],
+        ["Mon cahier d'orthographe · 2e année", "2024/03/Cahier-orthographe-2emeA.jpg", "4500 FCFA"],
+        ["Mon cahier d'orthographe · 3e année", "2024/03/Cahier-orthographe-3emeA.jpg", "4900 FCFA"],
+        ["Mon cahier d'orthographe · 4e année", "2024/03/Cahier-orthographe-4emeA.jpg", "4900 FCFA"],
+        ["Mon cahier d'orthographe · 5e année", "2024/03/Cahier-orthographe-5emeA.jpg", "6000 FCFA"],
+        ["Lecture et production écrite · 5 ans", "2025/02/Keva-5ans.png", "4900 FCFA"],
+        ["Lecture et production écrite · 1re année", "2025/02/Keva-1eA.png", "5300 FCFA"],
+        ["Lecture et production écrite · 2e année", "2025/02/Keva-2eA.png", "4900 FCFA"]
+      ]},
+      {"nom": "Collection Ébène Royale — Cahiers d'activités mathématiques", "note": "", "items": [
+        ["1re année", "2025/02/ER-1eA.png", "4900 FCFA"], ["2e année", "2025/02/ER-2eA.png", "5100 FCFA"], ["3e année", "", "5100 FCFA"]
+      ]},
+      {"nom": "Collection S'exercer autrement", "note": "", "items": [
+        ["Mathématiques", "2025/02/EA-Maths.png", "4900 FCFA"], ["Français", "2025/02/EA-Francais.png", "4900 FCFA"], ["Étude du milieu", "2025/02/EA-EDM.png", "3800 FCFA"]
+      ]}
+    ],
+    "parascolaire": [
+      ["J'apprends l'orthographe (4e-5e année)", "2024/03/Orthographe.jpg"], ["J'apprends la conjugaison (4e-5e année)", "2024/03/Conjugaison.jpg"],
+      ["J'apprends la grammaire (4e-5e année)", "2024/03/Grammaire.jpg"], ["J'apprends l'addition", "2024/03/Addition.jpg"],
+      ["J'apprends à compter et j'écris jusqu'à 20 avec Kakuka", "2024/03/Compter.jpg"], ["J'apprends l'alphabet", "2026/01/IMG_20260109_0001.jpg-1.png"],
+      ["Ma belle écriture", "2026/01/IMG_20260109_0003.jpg-scaled.png"], ["Coloriage : nos fruits et nos légumes", "2026/01/IMG_20260109_0002.jpg.png"],
+      ["Je colorie les animaux du Gabon", "2024/03/COUVERTURE-ANIMAUX-scaled.jpg"], ["Je colorie les moyens de transport", "2024/03/WhatsApp-Image-2024-03-22-at-16.12.04.jpeg"]
+    ],
+    "cahiers": ["2024/03/12.png", "2024/03/11.png", "2024/03/10.png", "2024/03/9.png", "2024/03/8.png", "2024/03/7.png", "2024/03/6.png", "2024/03/5.png", "2024/03/4.png", "2024/03/3.png"],
+    "bulletins": [
+      ["Première année", "2024/04/WhatsApp-Image-2024-04-03-at-10.19.54-AM-e1712136396579.jpeg"],
+      ["Deuxième année", "2024/04/WhatsApp-Image-2024-04-03-at-10.22.33-AM-e1712136487245.jpeg"],
+      ["Troisième année", "2024/04/WhatsApp-Image-2024-04-03-at-10.19.55-AM-e1712136548475.jpeg"],
+      ["Quatrième année", "2024/04/WhatsApp-Image-2024-04-03-at-10.19.56-AM-e1712136574892.jpeg"],
+      ["Cinquième année", "2024/04/WhatsApp-Image-2024-04-03-at-10.31.57-AM-e1712136749750.jpeg"]
+    ],
+    "prixBulletin": "350 FCFA"
+  },
+
+  "maison": {
+    "paragraphes": [
+      "Les Éditions NTSAME ont vu le jour le 27 janvier 2010. Elles portent le nom de leur créatrice, Sylvie NTSAME, écrivaine reconnue, ancienne présidente de l'Union des Écrivains Gabonais (UDEG), fondatrice de l'Alliance des Éditeurs de l'Afrique Centrale (AEAC), secrétaire exécutive d'Afrilivres et membre de l'Alliance Internationale des Éditeurs Indépendants.",
+      "À leur création, les Éditions NTSAME se sont donné pour objectif de maîtriser tout le processus de fabrication du livre par l'ouverture d'une imprimerie numérique. Cet objectif est atteint grâce au dynamisme de ses jeunes employés.",
+      "L'autre objectif primordial a été de rémunérer les auteurs : un engagement aussi atteint.",
+      "Les Éditions NTSAME ambitionnent de rendre davantage visibles les livres des écrivains nationaux sur le territoire, afin d'intéresser le public aux œuvres littéraires gabonaises et de motiver la plume de jeunes créateurs.",
+      "Aujourd'hui, elles ont étendu leur domaine d'action par la création de deux librairies, à Akébé et à Oyem, et par une importante production de livres de jeunesse pour donner aux jeunes le goût de la lecture."
+    ],
+    "evenements": [
+      "Le Salon International du Livre et des Arts de Libreville (SILAL)",
+      "Le concours de lecture « Les champions de la lecture Justine Mintsa » (CLJM), destiné aux élèves de 4e et 5e année du primaire",
+      "Le Salon du Livre de Jeunesse de Libreville (SLJL), dont la première édition s'est tenue du 9 au 13 avril 2024"
+    ],
+    "pourquoi": [
+      "Plus de quinze années d'expérience dans le domaine de l'édition",
+      "Un personnel qualifié pour vous accompagner",
+      "Un vaste réseau de distribution national et international",
+      "Pas besoin de gros moyens financiers pour se faire éditer",
+      "Une imprimerie numérique : vous voyez et corrigez votre œuvre pendant son traitement"
+    ]
+  },
+
+  "etreEdite": {
+    "intro": "Vous êtes passionné(e) par l'écriture et vous avez une œuvre à faire éditer ? Les Éditions NTSAME vous accompagnent. Deux possibilités s'offrent à vous.",
+    "formules": [
+      {"titre": "Publication à compte d'auteur", "texte": "L'auteur prend en charge l'ensemble des frais liés à la publication de son œuvre : frais du comité de lecture, vente et distribution. Il reste responsable du contenu de son œuvre ; le passage par le comité de lecture est obligatoire avant toute publication.", "maison": ["La mise en page", "L'attribution des numéros ISBN et EAN", "L'impression", "Le façonnage du livre"]},
+      {"titre": "Publication à compte d'éditeur", "texte": "Les Éditions prennent en charge tous les frais liés à la publication. Un contrat définit les rôles et devoirs de chaque partie, et la maison acquiert une partie des droits de l'œuvre. La maison se réserve le droit de proposer ce type de contrat.", "maison": []}
+    ],
+    "reponses": [
+      ["Rejet du texte", "Les raisons sont précisées sur la fiche de correction remise par le comité de lecture."],
+      ["Acceptation sous conditions", "Le comité propose des corrections que l'auteur intègre ; le processus de publication peut alors commencer. Refuser les amendements entraîne le rejet du texte."],
+      ["Acceptation sans condition", "L'auteur procède seulement à des corrections mineures (orthographe, grammaire, syntaxe)."]
+    ],
+    "etapes": [
+      "Remplir le formulaire de soumission en ligne.",
+      "Une fois la réponse du comité reçue, et si elle est positive, apporter le manuscrit en deux exemplaires au siège, où il est enregistré.",
+      "En cas d'impossibilité de vous déplacer, l'envoyer par e-mail (frais d'impression : 200 FCFA la page en noir et blanc, 500 FCFA en couleur).",
+      "Le comité de lecture prend entre deux et six mois pour lire un manuscrit.",
+      "Remettre la version corrigée au format Word."
+    ],
+    "formulaire": "https://forms.gle/wKG4tw8Zd7Jp7rfJA",
+    "normes": [
+      ["Mise en forme", "Interligne 1,15 ou 1,5 · marges normales (2,5 cm) · Times New Roman 12 · A4, recto verso · pagination centrée en bas de page"],
+      ["Page de garde", "Nom et prénom(s) de l'auteur, téléphone et e-mail en haut à gauche (taille 20) ; titre en gras, taille 28, centré, suivi du genre entre parenthèses"],
+      ["Présentation", "Joindre une lettre de présentation résumant le manuscrit en 400 à 600 caractères ; organiser le texte en paragraphes justifiés"],
+      ["Essais et articles", "Citations courtes entre guillemets ; citations de plus de 4 lignes en retrait de 2 cm, taille 10 ; références sous la forme (Auteur, année, page)"],
+      ["Remise", "Deux exemplaires reliés ou agrafés ; fichiers électroniques en Word ou PDF ; images en JPEG ou PNG, libres de droits ou signalées"]
+    ]
+  },
+
+  "librairies": [
+    {"nom": "Librairie Akébé", "ville": "Libreville", "tel": ["+241 077 299 055", "+241 065 286 056"]},
+    {"nom": "Librairie d'Oyem", "ville": "Oyem", "tel": ["+241 077 535 134", "+241 062 722 439"]}
+  ],
+
+  "pointsDeVente": [
+    ["Gipa", "Centre-ville", "65 99 63 40"], ["Librairie Talax Essanga La Joie", "Cité Damas, face à UGB", "77 39 16 30"], ["Livre+ Centre-ville", "Face à UGB, centre-ville", "77 39 16 30"],
+    ["La Maison de la Presse", "Face au Re-Ndama Glass", "011 72 21 31"], ["Princesse Léa", "Oloumi", "77 40 98 96"], ["SORA Gabon", "Oloumi, face au CEGAP", "77 37 11 44"],
+    ["Librairie Prix Cassé", "Galeries de la gare routière", "74 24 27 70"], ["Librairie Papeterie La Gloire", "Gare routière", "77 84 80 93"], ["Librairie La Référence", "Échangeur gare routière", "77 15 25 73"],
+    ["Nguebou Livres", "Gare routière, box A18", "77 35 10 02"], ["Andrew Papeterie", "Gare routière", "77 84 80 12"], ["Bourse du Livre Le Peuple", "Gare routière", "77 35 58 50"],
+    ["Croce / Ets Tchamba & Fils / Moro Walk", "Gare routière", "77 03 11 22"], ["Ets Tchamba et Fils", "Gare routière", "77 41 43 18"], ["Jack Librairie Papeterie", "Gare routière", "77 57 93 19"],
+    ["La Maison du Livre +", "Gare routière", "77 38 39 92"], ["Librairie BA et Frères", "Gare routière", "77 92 03 10"], ["Librairie Client Roi", "Gare routière", "77 58 99 13"],
+    ["Librairie La Maison Rose", "Gare routière", "77 45 80 38"], ["Librairie Lipami", "Gare routière", "77 35 28 60"], ["Librairie Lipami & Allah est grand", "Gare routière", "77 70 41 36"],
+    ["Livre+ Gare routière", "Gare routière", "62 28 09 02"], ["Livre+ Annexe", "Gare routière", "77 47 17 55"], ["Maison du Livre", "Gare routière", "77 26 13 64"],
+    ["Major", "Gare routière", "74 70 70 05"], ["Maxi Livre +", "Gare routière", "77 51 83 84"], ["SADO Bureautique", "Gare routière", "77 87 45 53"],
+    ["Société Nguema", "Gare routière", "77 37 70 18"], ["Voltaire", "Gare routière", "77 36 75 22"], ["Yenkeu Librairie", "Gare routière", "65 17 01 42"],
+    ["Librairie Papeterie Le Kartari", "Gare routière", "77 68 26 81"], ["Ebong & Frères", "Gare routière", "62 19 70 47"], ["Librairie Le Savoir", "Rond-point de Nzeng-Ayong", "74 29 23 19"],
+    ["Librairie Mass Electronic", "Marché de Nzeng-Ayong", "65 86 45 65"], ["Librairie Papeterie Nguia et Services", "Fin goudron Nzeng-Ayong", "77 39 52 82"], ["Librairie Promo Livre", "PK5 / Rio", "77 57 53 10"],
+    ["Coach Librairie", "Entrée du marché Banane", "66 26 47 04"], ["Librairie Papeterie Moussa PK9", "PK9", "66 26 55 99"], ["MJ Multi Services", "PK9", "77 85 46 38"],
+    ["Librairie Grâce Délia", "Rond-point du PK12", "77 57 81 96"], ["Librairie Papeterie La Foi", "Ntoum", "66 73 55 79"], ["Livre+ Ntoum", "Ntoum", "77 84 68 20"],
+    ["Charity Home Service", "Port-Gentil", "74 88 41 94"], ["Librairie Complexe 2M", "Port-Gentil", "77 36 19 85"], ["Librairie Bourse du Livre et de l'Espoir", "Port-Gentil", "77 71 54 19"],
+    ["Librairie OZME PS34.8", "Port-Gentil", "74 68 16 85"], ["Livre+ Port-Gentil", "Port-Gentil", "66 38 95 83"], ["Librairie OLE.COM", "Lastourville", "77 98 20 83"],
+    ["La Maison du Livre FCV", "Franceville", "011 72 21 31"], ["Librairie de Franceville (Pascal)", "Franceville", "66 69 69 11"],
+    ["Librairie La Farandole des Livres", "Niamey, Niger", "+227 90 07 45 15"], ["Amalivre", "Paris, France", "+33 1 45 67 21 23"], ["Librairie Carrefour Siloé", "Abidjan, Côte d'Ivoire", "+225 03 21 73 75"]
+  ],
+
+  "partenaires": [
+    ["Partenaire", "2024/03/telechargement-6.png"], ["Partenaire", "2024/03/img-20210805-wa0001-850x560-1.jpg"], ["Gabon TV", "2024/03/GabonTV.png"],
+    ["Afrilivres", "2024/03/Afrilivres.jpg"], ["Airtel", "2024/03/airtel.jpg"], ["APLA", "2024/03/apla.png"]
+  ],
+
+  "galerie": ["2024/10/DSC_0154-scaled.jpg", "2024/10/DSC_0287-scaled.jpg", "2024/10/DSC_0190-scaled.jpg", "2024/10/DSC_0437-scaled.jpg", "2024/03/DSC_0405-scaled.jpg"],
+
+  "presse": ["https://www.youtube.com/watch?v=e5Z188tosPY", "https://www.youtube.com/watch?v=vka-a1PXgpY", "https://www.youtube.com/watch?v=qSNh1PCq1bE"],
+
+  "salon": {
+    "intro": "Le Salon du Livre de Jeunesse de Libreville (SLJL) est un espace de promotion et de valorisation du livre pour les jeunes sous toutes ses formes : un rendez-vous de tous les acteurs du livre de jeunesse, des auteurs aux éditeurs en passant par les illustrateurs et les libraires. Premier salon de ce genre au Gabon.",
+    "concours": [
+      {"titre": "Concours de lecture « Les champions de la lecture Justine Mintsa »", "texte": "Ouvert aux élèves de 4e et 5e année du primaire de tous les établissements du Gabon. Le concours existe depuis 2019 et s'est déjà tenu dans plusieurs provinces.", "docs": ["Règlement du concours de lecture", "Fiche de participation", "Accord parental"]},
+      {"titre": "Concours d'écriture des lycéens", "texte": "L'Association pour la Promotion du Livre et des Arts (APLA) organise, en partenariat avec les Éditions NTSAME, un concours d'écriture à destination des élèves des lycées et collèges du Gabon.", "docs": ["Règlement du concours d'écriture", "Fiche de participation au concours d'écriture"]}
+    ],
+    "laureats": {"Libreville · Promotion 2022": ["Ange Setielle Ndong", "Keren Hope Georgina Igali Ayendjina", "Celène Mapaga Kogou"]}
+  },
+
+  "actualites": [
+    {"slug": "visite-ambassadeur-turquie", "date": "2025-12-17", "cat": "Événement", "titre": "Visite de Son Excellence Monsieur l'Ambassadeur de Turquie au Gabon aux Éditions Ntsame", "img": "2025/12/WhatsApp-Image-2025-12-12-at-19.45.36.jpeg",
+     "texte": ["Ce vendredi 12 décembre, nous avons eu l'honneur d'accueillir dans nos locaux Son Excellence Monsieur l'Ambassadeur de Turquie. Cette visite officielle a été un moment fort pour notre maison d'édition, marquant une étape importante dans le renforcement des échanges culturels et professionnels entre nos deux pays.", "Au cours de cette rencontre, Son Excellence a découvert nos installations et a pu observer de près l'ensemble du processus de fabrication du livre. Il a également testé certaines de nos machines, témoignant de son intérêt pour notre chaîne de production et pour le savoir-faire technique qui caractérise les Éditions Ntsame."]},
+    {"slug": "collection-concorde-6e", "date": "2025-06-16", "cat": "Éducation", "titre": "Collection Concorde : les nouveaux manuels officiels pour la 6e dès septembre 2025", "img": "2025/06/Affiche-avec-prix-CONCORDE-min-scaled.png",
+     "texte": ["Les Éditions Ntsame ont le plaisir de vous présenter leur toute nouvelle série de manuels scolaires pour le niveau 6e, conçue en parfaite conformité avec les nouveaux programmes officiels du Ministère de l'Éducation nationale du Gabon.", "Pensée pour répondre aux exigences de la réforme pédagogique APC (Approche Par Compétences), la Collection Concorde propose des ouvrages riches, accessibles et visuellement attrayants, afin de mieux accompagner les élèves dans leur réussite scolaire. Chaque manuel a été élaboré par des spécialistes de l'éducation gabonaise et africaine."]},
+    {"slug": "appel-a-contribution", "date": "2025-03-07", "cat": "Appel", "titre": "Appel à contribution : publiez votre livre jeunesse !", "img": "2025/03/Appel-contributions.png",
+     "texte": ["Vous avez une imagination débordante et une passion pour l'écriture ? Vous rêvez de voir votre histoire captiver les jeunes lecteurs et les plonger dans un monde magique, drôle ou éducatif ? Cet appel à contribution est fait pour vous !", "Nous recherchons de nouveaux talents pour enrichir notre catalogue jeunesse : albums illustrés pour les tout-petits, contes et histoires fantastiques, romans jeunesse (2-14 ans). Écrivain en herbe ou auteur confirmé, envoyez-nous votre histoire originale."]},
+    {"slug": "report-salon-du-livre", "date": "2025-02-06", "cat": "Salon", "titre": "Report du Salon du Livre : une décision difficile mais nécessaire", "img": "2025/02/SLJL-Annule.png",
+     "texte": ["C'est avec regret que le comité d'organisation du Salon du Livre annonce le report de l'événement prévu initialement aux dates coïncidant avec l'élection présidentielle.", "La tenue simultanée du scrutin aurait inévitablement perturbé l'accessibilité, la logistique et la mobilité des visiteurs. Ce report doit garantir le bon déroulement du salon et permettre à chacun de vivre pleinement cet événement littéraire."]},
+    {"slug": "salon-du-livre-jeunesse-langues-gabonaises", "date": "2024-04-18", "cat": "Salon", "titre": "Salon international du livre jeunesse : les langues gabonaises mises en valeur", "img": "",
+     "texte": ["Exposition au Salon international du livre jeunesse de Libreville, consacrée aux langues gabonaises."]}
+  ]
+}

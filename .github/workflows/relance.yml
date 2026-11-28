@@ -1,0 +1,13 @@
+# Sur une branche piste-*, un envoi relance la publication de main (seule branche autorisée à déployer).
+name: Relancer la publication
+on:
+  push:
+    branches: ['piste-*']
+permissions:
+  actions: write
+jobs:
+  relance:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: "${{ github.token }}" }

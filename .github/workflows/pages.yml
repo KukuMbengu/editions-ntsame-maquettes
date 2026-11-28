@@ -1,0 +1,43 @@
+# Publie les trois pistes sur GitHub Pages : /a/, /b/ et /c/, plus une page d'accueil qui les présente.
+# Lancé à chaque envoi sur main, et par les branches piste-* (voir relance.yml) quand une piste change.
+name: Publier les maquettes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Construire chaque piste depuis sa branche
+        run: |
+          mkdir -p _site
+          cp landing/index.html _site/index.html
+          for p in a b c; do
+            if git ls-remote --exit-code --heads origin "piste-$p" >/dev/null; then
+              git fetch --depth 1 origin "piste-$p"
+              rm -rf "/tmp/piste-$p" && git worktree add "/tmp/piste-$p" FETCH_HEAD
+              (cd "/tmp/piste-$p" && node build.js "$p" "$GITHUB_WORKSPACE/_site/$p")
+            fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
