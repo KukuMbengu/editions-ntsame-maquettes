@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Socle commun. Les variables (couleurs en triplets RGB, polices, arrondi) sont posées par la piste dans src/theme/theme.css. */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-body text-[17px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-head leading-[1.08]; text-wrap: balance; }
+  h2 { @apply mb-4 text-3xl md:text-[40px]; }
+  h3 { @apply mb-2 text-xl; }
+  a { @apply text-accent; }
+  :focus-visible { outline: 3px solid rgb(var(--accent-2)); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+}
+@layer components {
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-theme border-2 border-accent bg-accent px-5 py-3 font-head text-base font-bold leading-tight text-white no-underline transition hover:brightness-110; }
+  .btn-sm { @apply px-3 py-1.5 text-sm; }
+  .btn-ghost { @apply bg-transparent text-accent; }
+  .btn-done { @apply border-accent2 bg-accent2 text-ink; }
+  .field { @apply w-full rounded-theme border-[1.5px] border-line bg-white px-4 py-3 font-body text-base text-ink; }
+  .panel { @apply rounded-theme border border-line bg-paper p-7; }
+  .note { @apply text-sm text-muted; }
+  .chip { @apply cursor-pointer rounded-theme border border-line bg-white px-3 py-1.5 text-sm text-ink; }
+  .chip-on { @apply border-ink bg-ink text-white; }
+  .cover-type { background: rgb(var(--accent)); color: #fff; }
+}
