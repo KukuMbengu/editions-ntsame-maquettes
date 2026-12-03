@@ -1,18 +1,25 @@
-/* Piste A · Le coin de page (réf. Gallimard) — variables de la piste */
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+/* Piste C · La collection (Zulma + Cassava Republic + grands éditeurs) — variables et motifs */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap');
 :root {
-  --ink: 30 30 30; --muted: 95 89 83; --accent: 27 79 156; --accent-2: 242 194 48;
-  --bg: 255 255 255; --bg-alt: 243 235 221; --line: 228 221 208; --dark: 43 40 38;
-  --font-head: 'Barlow Condensed', system-ui, sans-serif; --font-body: 'Source Serif 4', Georgia, serif; --radius: 6px;
+  --ink: 20 33 61; --muted: 51 64 92; --accent: 27 79 156; --accent-2: 242 194 48;
+  --bg: 255 255 255; --bg-alt: 244 246 250; --line: 227 231 238; --dark: 20 33 61;
+  --font-head: 'Bricolage Grotesque', system-ui, sans-serif; --font-body: 'Literata', Georgia, serif; --radius: 0px;
 }
-h1, h2, h3 { font-weight: 800; }
-.btn { font-size: 18px; }
-/* Le coin de page corné, signature de la piste */
-.corner::after { content: ""; position: absolute; top: 0; right: 0; width: 170px; height: 170px; background: linear-gradient(225deg, #fff 50%, rgb(var(--bg-alt)) 50%); box-shadow: -10px 10px 24px rgba(0,0,0,.25); }
-@media (max-width: 768px) { .corner::after { width: 80px; height: 80px; } }
-.page-head { background: rgb(var(--bg-alt)); border: 0; }
-.page-head h1 { color: rgb(var(--accent)); font-weight: 800; }
-.book-card .cover { box-shadow: 0 1px 0 #e7e2d8, 6px 10px 22px rgba(20,20,20,.18); }
-.cover-type[data-rayon="jeunesse"] { background: rgb(var(--accent-2)); color: rgb(var(--ink)); }
-.cover-type[data-rayon="romans"], .cover-type[data-rayon="recueils-de-nouvelles"] { background: #7A1E2B; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
+/* Un motif par collection */
+.p-romans { background: repeating-linear-gradient(90deg, #1B4F9C 0 12px, #2C64BD 12px 24px); }
+.p-jeunesse { background: radial-gradient(#14213D 20%, transparent 22%) 0 0/24px 24px, #F2C230; }
+.p-contes { background: linear-gradient(135deg, #B83A20 25%, transparent 25%) -14px 0/28px 28px, linear-gradient(225deg, #B83A20 25%, transparent 25%) -14px 0/28px 28px, #E0603F; }
+.p-manuels { background: linear-gradient(#ffffff33 1px, transparent 1px) 0 0/18px 18px, linear-gradient(90deg, #ffffff33 1px, transparent 1px) 0 0/18px 18px, #2F8F5B; }
+.p-essais { background: repeating-linear-gradient(45deg, #14213D 0 7px, #25385f 7px 15px); }
+.p-num { background: radial-gradient(circle, transparent 6px, #1B4F9C 6px 8px, transparent 8.5px) 0 0/28px 28px, #EAF1FB; }
+/* Couvertures typographiques aux motifs de leur collection */
+.cover-type { background: repeating-linear-gradient(90deg, #1B4F9C 0 12px, #2C64BD 12px 24px); }
+.cover-type[data-rayon="jeunesse"] { background: radial-gradient(#14213D 20%, transparent 22%) 0 0/24px 24px, #F2C230; color: rgb(var(--ink)); }
+.cover-type[data-rayon="poesies"], .cover-type[data-rayon="theatre"], .cover-type[data-rayon="recueils-de-nouvelles"] { background: linear-gradient(135deg, #B83A20 25%, transparent 25%) -14px 0/28px 28px, linear-gradient(225deg, #B83A20 25%, transparent 25%) -14px 0/28px 28px, #E0603F; }
 .cover-type[data-rayon="education"] { background: #2F8F5B; }
+.cover-type .ct-t, .cover-type .ct-a { background: #fff; color: rgb(var(--ink)); padding: 4px 8px; align-self: flex-start; }
+.rayon-section [data-rayon] { border-top: 14px solid; border-image: repeating-linear-gradient(90deg, #1B4F9C 0 12px, #2C64BD 12px 24px) 14; padding-top: 40px; }
+.book-card .cover { box-shadow: 8px 10px 0 rgb(var(--bg-alt)); }
+.chip-on { background: rgb(var(--accent)); border-color: rgb(var(--accent)); }
+.btn, .chip { font-family: var(--font-head); }

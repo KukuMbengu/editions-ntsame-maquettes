@@ -1,106 +1,105 @@
-// Piste A · « Le coin de page » — inspirée de Gallimard : bandeau bleu au coin corné, livres en relief,
-// typographie condensée (Barlow Condensed) et texte en Source Serif.
+// Piste C · « La collection » — assemblage Zulma (un motif par collection), Cassava Republic (fierté d'éditeur africain)
+// et grands éditeurs (librairie + guide de lecture + porte d'entrée des auteurs). Signature : le cercle du logo.
 import { useState, type ReactNode } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Menu, X, Search, ShoppingBag, Smartphone, Truck, Store, BookOpen, ArrowRight } from 'lucide-react'
-import { site, livres, parRayon, parTitre, nouveautes } from '../lib/catalogue'
+import { Menu, X, Search, ShoppingBag, ArrowRight } from 'lucide-react'
+import { site, parRayon, parTitre, img, dateFr } from '../lib/catalogue'
 import { usePanier } from '../lib/cart'
-import { BookGrid, Cover, Reveal, Section, Wrap } from '../components/ui'
-import { NewsCard } from '../pages/pages'
+import { Cover, Reveal, Section, Wrap } from '../components/ui'
 
-const NAV: [string, string][] = [['Catalogue', '/catalogue'], ['Jeunesse', '/catalogue/jeunesse'], ['Éducation', '/education'], ['Nouveautés', '/nouveautes'], ['Auteurs', '/auteurs'], ['Être édité', '/etre-edite'], ['La maison', '/maison'], ['Actualités', '/actualites'], ['Où acheter', '/ou-acheter']]
+const NAV: [string, string][] = [['Collections', '/catalogue'], ['Auteurs', '/auteurs'], ['Écoles', '/education'], ['Publier', '/etre-edite'], ['Agenda', '/actualites'], ['La maison', '/maison']]
+const COLLECTIONS: [string, string, string, string | null][] = [['Romans', '/catalogue/romans', 'p-romans', 'romans'], ['Jeunesse', '/catalogue/jeunesse', 'p-jeunesse', 'jeunesse'], ['Poésie & théâtre', '/catalogue/poesies', 'p-contes', 'poesies'], ['Manuels Concorde', '/education', 'p-manuels', null], ['Essais & documents', '/catalogue/culture', 'p-essais', 'culture'], ['Nouveautés', '/nouveautes', 'p-num', null]]
 
 export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const { nombre } = usePanier()
-  const nav = useNavigate()
   return <>
-    <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgba(0,0,0,.06)]">
-      <Wrap className="flex flex-wrap items-center gap-x-8 gap-y-3 py-3">
-        <Link to="/" className="flex items-center gap-3 text-ink no-underline">
-          <img src="./logo.png" alt="" className="h-14 w-auto" />
-          <span className="flex flex-col leading-none"><em className="text-[15px]">Les Éditions</em><strong className="font-head text-[32px] font-extrabold tracking-wider text-accent">NTSAME</strong><small className="mt-1 text-xs text-muted">{site.signature}</small></span>
-        </Link>
-        <form className="order-3 basis-full md:order-none md:flex-1 md:basis-auto" role="search" onSubmit={e => { e.preventDefault(); nav(`/catalogue?q=${encodeURIComponent(new FormData(e.currentTarget).get('q') as string)}`) }}>
-          <label className="flex items-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2"><Search size={18} aria-hidden /><span className="sr-only">Rechercher</span><input name="q" type="search" className="w-full bg-transparent outline-none" placeholder="Titre, auteur, ISBN…" /></label>
-        </form>
-        <div className="ml-auto flex items-center gap-5 font-head text-lg font-semibold">
-          <Link className="hidden text-ink no-underline lg:inline" to="/etre-edite">Publier chez nous</Link>
-          <Link to="/panier" className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-white no-underline"><ShoppingBag size={18} aria-hidden />Panier{nombre > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-accent2 px-1 text-xs font-extrabold text-ink">{nombre}</span>}</Link>
-          <button className="rounded-md border-[1.5px] border-ink p-2 lg:hidden" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}<span className="sr-only">Menu</span></button>
-        </div>
+    <header className="sticky top-0 z-40 border-b border-line bg-white/95 font-head backdrop-blur">
+      <Wrap className="flex flex-wrap items-center gap-x-8 gap-y-3 py-3.5 font-medium">
+        <Link to="/" className="mr-auto flex items-center gap-3 text-ink no-underline"><img src="./logo.png" alt="" className="h-12 w-auto" /><span className="text-xl font-extrabold">Éditions Ntsame</span></Link>
+        <nav id="nav" aria-label="Navigation principale" className={`${open ? 'flex' : 'hidden'} order-last basis-full flex-col gap-3 lg:order-none lg:flex lg:basis-auto lg:flex-row lg:gap-7`}>
+          {NAV.map(([t, u]) => <NavLink key={u} to={u} onClick={() => setOpen(false)} className={({ isActive }) => `text-ink no-underline ${isActive ? 'shadow-[inset_0_-3px_0_rgb(var(--accent-2))]' : ''}`}>{t}</NavLink>)}
+        </nav>
+        <Link to="/catalogue" className="hidden items-center gap-2 text-ink no-underline sm:inline-flex"><Search size={17} aria-hidden />Chercher</Link>
+        <Link to="/panier" className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-white no-underline"><ShoppingBag size={17} aria-hidden />Panier{nombre > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-accent2 px-1 text-xs font-extrabold text-ink">{nombre}</span>}</Link>
+        <button className="border-[1.5px] border-ink p-2 lg:hidden" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}<span className="sr-only">Menu</span></button>
       </Wrap>
-      <nav id="nav" className={`bg-dark ${open ? 'block' : 'hidden'} lg:block`} aria-label="Navigation principale">
-        <Wrap className="flex flex-col gap-x-7 font-head text-lg font-semibold lg:flex-row lg:flex-wrap">
-          {NAV.map(([t, u]) => <NavLink key={u} to={u} onClick={() => setOpen(false)} className={({ isActive }) => `border-b-[3px] py-3 text-white no-underline ${isActive ? 'border-accent2' : 'border-transparent hover:border-accent2'}`}>{t}</NavLink>)}
-        </Wrap>
-      </nav>
     </header>
     <main>{children}</main>
-    <footer className="bg-dark text-[15px] text-[#E9E4DA]">
-      <Wrap className="grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div><img src="./logo.png" alt="Les Éditions NTSAME" className="mb-3 h-20 w-auto rounded-full bg-white p-1.5" /><p>{site.signature}<br />{site.contact.adresse}</p></div>
-        {[['Catalogue', [['Romans', '/catalogue/romans'], ['Jeunesse', '/catalogue/jeunesse'], ['Éducation', '/education'], ['Nouveautés', '/nouveautes']]], ['Commander', [['Panier', '/panier'], ['Librairies et points de vente', '/ou-acheter'], ['Vérifier un manuel', '/verifier-un-manuel'], ['Contact', '/contact']]]].map(([h, ls]) => (
-          <div key={h as string}><p className="mb-2 font-head text-xl font-bold text-white">{h as string}</p>{(ls as string[][]).map(([t, u]) => <Link key={u} to={u} className="block leading-8 text-[#E9E4DA] no-underline hover:text-white">{t}</Link>)}</div>))}
-        <div><p className="mb-2 font-head text-xl font-bold text-white">Nous joindre</p><span className="block leading-8">Lun.–ven. 8 h 30 – 17 h</span>{site.contact.telephones.map(t => <a key={t} href={`tel:${t.replace(/\s/g, '')}`} className="block leading-8 text-[#E9E4DA] no-underline">{t}</a>)}<a href={`mailto:${site.contact.email}`} className="block break-all leading-8 text-[#E9E4DA] no-underline">{site.contact.email}</a></div>
+    <footer>
+      <div aria-hidden className="grid h-7 grid-cols-6">{COLLECTIONS.map(c => <span key={c[2]} className={c[2]} />)}</div>
+      <Wrap className="grid gap-8 py-12 font-head text-[15px] leading-8 text-muted sm:grid-cols-2 lg:grid-cols-4">
+        <div><img src="./logo.png" alt="Les Éditions NTSAME" className="mb-2 h-20 w-auto" /><p className="m-0">{site.signature}<br />Nzeng-Ayong, Libreville</p></div>
+        {[['Acheter', [['Panier', '/panier'], ['Librairies et points de vente', '/ou-acheter'], ['Vérifier un manuel', '/verifier-un-manuel']]], ['La maison', [['Nos auteurs', '/auteurs'], ['Publier chez nous', '/etre-edite'], ['Écoles et commandes groupées', '/education'], ['Salon du livre jeunesse', '/salon-du-livre-jeunesse']]]].map(([h, ls]) => (
+          <div key={h as string}><strong className="text-ink">{h as string}</strong>{(ls as string[][]).map(([t, u]) => <Link key={u} className="block text-muted no-underline hover:text-ink" to={u}>{t}</Link>)}</div>))}
+        <div><strong className="text-ink">Nous joindre</strong><span className="block">Lun.–ven. 8 h 30 – 17 h</span>{site.contact.telephones.map(t => <a key={t} className="block text-muted no-underline" href={`tel:${t.replace(/\s/g, '')}`}>{t}</a>)}<a className="block break-all text-muted no-underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div>
       </Wrap>
-      <Wrap className="border-t border-[#4a4541] py-5 text-[13px] text-[#bdb6ab]">© {new Date().getFullYear()} {site.nom} · Maquette de refonte — proposition A</Wrap>
+      <p className="m-0 border-t border-line px-5 py-5 text-center font-head text-xs text-muted">© {new Date().getFullYear()} Les Éditions Ntsame · Maquette de refonte — proposition C</p>
     </footer>
   </>
 }
 
-const ESSAIS = ['romans', 'jeunesse', 'poesies', 'theatre', 'recueils-de-nouvelles', 'revues-scientifiques']
 export function Home() {
-  const vedette = parTitre('Tifar veut être un léopard'), second = parTitre('Divassa à Maghandi')
-  const onglets: [string, typeof livres][] = [['Nouveautés', nouveautes], ['Jeunesse', parRayon('jeunesse').slice(2, 7)], ['Romans', parRayon('romans').filter(l => l.image).slice(0, 5)], ['Essais', livres.filter(l => !ESSAIS.includes(l.rayon) && l.image).slice(0, 5)]]
-  const [tab, setTab] = useState(0)
-  const book = 'shadow-[inset_10px_0_14px_-8px_rgba(0,0,0,.45),3px_0_0_#f4efe6,6px_0_0_#e4ddd0,10px_14px_30px_rgba(0,0,0,.35)] rounded-[2px_4px_4px_2px]'
+  const une = parTitre('Divassa à Maghandi'), semaine = parTitre('Et si les mots avaient une âme…')
   return <>
-    <section className="corner relative overflow-hidden bg-accent text-white">
-      <Wrap className="flex flex-wrap items-center gap-x-16 gap-y-12 py-16 md:py-20">
-        <div className="flex min-h-[360px] flex-[1_1_380px] items-center justify-center bg-alt px-6 py-11 md:min-h-[440px]">
-          <motion.div initial={{ opacity: 0, rotate: -12, y: 40 }} animate={{ opacity: 1, rotate: -3, y: 0 }} transition={{ duration: .7, ease: 'easeOut' }} className="relative z-10 w-[190px] md:w-[270px]"><Link to={`/livre/${vedette.slug}`}><Cover l={vedette} className={book} /></Link></motion.div>
-          <motion.div initial={{ opacity: 0, rotate: 15, x: 40 }} animate={{ opacity: 1, rotate: 5, x: 0 }} transition={{ duration: .7, delay: .15, ease: 'easeOut' }} className="-ml-14 mt-24 w-[140px] md:w-[200px]"><Link to={`/livre/${second.slug}`}><Cover l={second} className={book} /></Link></motion.div>
-        </div>
-        <motion.div className="max-w-xl flex-[1_1_420px]" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .25 }}>
-          <p className="mb-3 font-head font-bold uppercase tracking-[.12em] text-accent2">Nouveauté jeunesse · dès 8 ans</p>
-          <p className="m-0 font-head text-2xl font-bold uppercase">{vedette.auteur}</p>
-          <h1 className="mb-5 mt-1 text-5xl font-extrabold md:text-7xl">{vedette.titre}&nbsp;!</h1>
-          <p className="max-w-[46ch] text-lg">Un album des Éditions NTSAME, à commander en ligne et à recevoir chez vous à Libreville.</p>
-          <div className="my-6 flex flex-wrap gap-3"><Link className="btn border-white bg-white text-accent" to={`/livre/${vedette.slug}`}>Découvrir · {vedette.prixAffiche}</Link><Link className="btn border-white bg-transparent" to="/nouveautes">Toutes les nouveautés</Link></div>
-          <p className="m-0 text-[15px] opacity-90">Papier · Airtel Money, Moov Money ou paiement au retrait · Livraison à Libreville</p>
-        </motion.div>
-      </Wrap>
-    </section>
-
-    <Section>
-      <div className="mb-6 flex items-center gap-6"><h2 className="m-0 whitespace-nowrap text-accent">En librairie</h2><span className="h-[1.5px] flex-1 bg-ink" /></div>
-      <div role="tablist" className="mb-9 flex flex-wrap justify-center gap-x-9 gap-y-2">{onglets.map(([t], i) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={`border-b-[3px] py-1.5 font-head text-lg font-bold uppercase ${tab === i ? 'border-ink text-ink' : 'border-transparent text-muted'}`}>{t}</button>)}</div>
-      <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .35 }}><BookGrid list={onglets[tab][1]} /></motion.div>
-      <p className="mt-10 text-center"><Link className="inline-flex items-center gap-2 font-head text-xl font-bold text-ink" to="/catalogue">Tout le catalogue · {livres.length} titres en ligne <ArrowRight size={20} aria-hidden /></Link></p>
-    </Section>
-
-    <Wrap><Reveal className="grid border-y-[1.5px] border-ink sm:grid-cols-2 lg:grid-cols-4">
-      {[[Smartphone, 'Payez avec votre téléphone', 'Airtel Money, Moov Money ou carte bancaire, sans vous déplacer.'], [Truck, 'Livré chez vous', "À Libreville, Owendo et Akanda. Province et étranger sur devis."], [Store, 'Retrait en librairie', 'Réservez en ligne, retirez à Nzeng-Ayong ou à Akébé.'], [BookOpen, 'Bientôt en numérique', 'Nos titres à lire sur téléphone, dès le paiement.']].map(([I, t, d], i) => {
-        const Icon = I as typeof Smartphone
-        return <div key={t as string} className={`px-6 py-7 ${i ? 'border-t border-line sm:border-t-0 sm:border-l' : ''}`}><Icon className="mb-3 text-accent" size={30} aria-hidden /><h3 className="text-2xl font-extrabold">{t as string}</h3><p className="m-0 text-base text-muted">{d as string}</p></div>
-      })}
-    </Reveal></Wrap>
-
-    <section className="mt-16 bg-accent2"><Wrap className="flex flex-wrap items-center gap-x-16 gap-y-8 py-14">
-      <div className="flex-[1_1_420px]"><p className="mb-3 font-head font-bold uppercase tracking-[.12em]">Manuels Collection Concorde · 6e</p><h2 className="text-accent">Votre manuel est-il un original&nbsp;?</h2><p className="m-0">Les copies pirates circulent dans les classes. Saisissez le code imprimé au dos du manuel pour le vérifier.</p></div>
-      <Link to="/verifier-un-manuel" className="btn flex-[1_1_300px] border-ink bg-ink">Vérifier un manuel <ArrowRight size={18} aria-hidden /></Link>
+    <section><Wrap className="flex flex-wrap items-center gap-x-16 gap-y-12 py-16 md:py-20">
+      <motion.div className="flex-[1_1_460px]" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
+        <p className="mb-5 font-head text-sm font-bold uppercase tracking-[.14em] text-accent">Maison d'édition gabonaise · depuis 2010</p>
+        <h1 className="mb-6 text-[clamp(46px,6vw,88px)] font-extrabold leading-[1.02] tracking-[-.03em]">Des livres d'ici,<br />faits ici, lus <mark className="bg-accent2 px-[.12em] text-inherit [box-decoration-break:clone]">partout.</mark></h1>
+        <p className="mb-8 max-w-[44ch] text-lg text-muted">Romans, contes, albums jeunesse et manuels scolaires : écrits par des auteurs gabonais, imprimés à Libreville, livrés chez vous.</p>
+        <p className="flex flex-wrap gap-3"><Link className="btn" to="/catalogue">Parcourir les collections</Link><Link className="btn btn-ghost border-ink text-ink" to="/verifier-un-manuel">Vérifier un manuel</Link></p>
+      </motion.div>
+      <figure className="m-0 flex-[1_1_420px]">
+        <Link to={`/livre/${une.slug}`} className="p-jeunesse relative ml-auto flex aspect-square max-w-[520px] items-center justify-center">
+          <motion.span className="block w-[58%]" initial={{ opacity: 0, y: 40, rotate: -4 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .7, delay: .2 }}><Cover l={une} className="shadow-[14px_18px_0_rgb(var(--ink))]" /></motion.span>
+          <motion.span className="absolute right-5 top-5 grid h-[70px] w-[70px] place-items-center rounded-full bg-white p-1.5" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: .6 }}><img src="./logo.png" alt="" className="h-full w-full object-contain" /></motion.span>
+        </Link>
+        <figcaption className="ml-auto mt-4 flex max-w-[520px] justify-between gap-4 font-head text-[15px]"><span><strong>{une.titre}</strong> · {une.auteur} · Jeunesse</span><span>{une.prixAffiche}</span></figcaption>
+      </figure>
     </Wrap></section>
 
-    <Section><div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
-      <div><h2 className="text-accent">Publier chez nous</h2><p>Édition, impression et diffusion sous un même toit. Grâce à notre imprimerie numérique, vous voyez et corrigez votre œuvre pendant son traitement.</p><p>Il n'est pas nécessaire d'avoir de gros moyens financiers pour se faire éditer chez nous.</p><Link className="btn" to="/etre-edite">Soumettre un manuscrit</Link></div>
-      <dl className="grid grid-cols-2 gap-6 self-center">{site.chiffres.map(([n, t]) => <div key={t} className="flex flex-col-reverse"><dt className="text-muted">{t}</dt><dd className="m-0 font-head text-6xl font-extrabold leading-none">{n}</dd></div>)}</dl>
+    <Section alt>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><h2 className="m-0">Six collections, un motif chacune</h2><p className="m-0 max-w-[40ch] text-muted">Chaque rayon a sa couleur et son motif : on le retrouve sur les étiquettes, en librairie et sur les réseaux.</p></div>
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">{COLLECTIONS.map(([t, u, p, r]) => (
+        <Link key={t} to={u} className="group flex flex-col text-ink no-underline"><span className={`${p} mb-3 aspect-[4/5] transition duration-300 group-hover:-translate-y-1.5`} /><strong className="font-head text-xl">{t}</strong><span className="font-head text-sm text-muted">{r ? `${parRayon(r).length} titres` : u === '/education' ? 'Collection Concorde' : `${site.nouveautes.length} titres`}</span></Link>))}</div>
+    </Section>
+
+    <Section><div className="flex flex-wrap gap-x-16 gap-y-10">
+      <Link to={`/livre/${semaine.slug}`} className="p-romans flex flex-[0_1_380px] items-center justify-center py-12"><span className="block w-[64%]"><Cover l={semaine} className="shadow-[12px_14px_0_rgb(var(--accent-2))]" /></span></Link>
+      <div className="flex-[1_1_460px]">
+        <p className="mb-3 font-head text-sm font-bold uppercase tracking-[.14em] text-accent">Le livre de la semaine</p>
+        <h2 className="text-[clamp(32px,4vw,46px)]">{semaine.titre}</h2>
+        <p className="font-head text-lg">{semaine.auteur} · Roman</p>
+        <blockquote className="mx-0 mb-7 border-l-4 border-accent2 pl-5 text-xl italic text-muted">{semaine.resume}</blockquote>
+        <div className="grid border-[1.5px] border-ink font-head sm:grid-cols-3">
+          {[['Papier, livré', semaine.prixAffiche, '/panier'], ['Retrait en librairie', semaine.prixAffiche, '/ou-acheter'], ['Numérique (ePub)', 'Bientôt', '/contact']].map(([t, p, u], i) => (
+            <Link key={t} to={u} className={`px-5 py-4 no-underline ${i ? 'border-t-[1.5px] border-ink sm:border-l-[1.5px] sm:border-t-0' : ''} ${i === 2 ? 'bg-accent text-white' : 'text-ink'}`}><span className={`block text-[13px] ${i === 2 ? 'text-[#cfdcf2]' : 'text-muted'}`}>{t}</span><strong className="text-lg">{p}</strong></Link>))}
+        </div>
+        <p className="note mt-3">Paiement Airtel Money, Moov Money ou au retrait.</p>
+      </div>
     </div></Section>
 
-    <Section alt>
-      <div className="mb-8 flex items-center gap-6"><h2 className="m-0 whitespace-nowrap text-accent">La vie de la maison</h2><span className="h-[1.5px] flex-1 bg-ink" /></div>
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{site.actualites.slice(0, 3).map(a => <NewsCard key={a.slug} a={a} />)}</div>
+    <section className="bg-ink py-20 text-white"><Wrap>
+      <Reveal><h2 className="mb-11 max-w-[22ch] text-[clamp(32px,4vw,52px)] font-extrabold">Acheter un livre Ntsame, c'est payer un auteur, pas un photocopieur.</h2></Reveal>
+      <div className="grid gap-9 md:grid-cols-3">{[['rgb(var(--accent-2))', "Des droits d'auteur reversés", 'Plus de 150 millions de droits distribués à plus de 70 auteurs depuis 2010.'], ['#E0603F', 'Fabriqués à Libreville', 'Édition, impression et diffusion sous un même toit, à Nzeng-Ayong.'], ['#2F8F5B', 'Des originaux vérifiables', 'Chaque manuel Concorde porte un code : vérifiez-le avant d\'acheter.']].map(([c, t, d], i) => (
+        <Reveal key={t} delay={i * .1}><div className="border-t-4 pt-5" style={{ borderColor: c }}><h3 className="text-[22px]">{t}</h3><p className="m-0 text-[#c9d3e6]">{d}</p></div></Reveal>))}</div>
+    </Wrap></section>
+
+    <Section>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><h2 className="m-0">Vous écrivez&nbsp;?</h2><Link className="btn border-accent2 bg-accent2 text-ink" to="/etre-edite">Envoyer un manuscrit</Link></div>
+      <ol className="m-0 grid list-none border-t-[1.5px] border-ink p-0 font-head sm:grid-cols-2 lg:grid-cols-4">{[['Envoi', 'Votre texte et une lettre de présentation, par le formulaire.'], ['Lecture', 'Le comité de lecture répond en deux à six mois.'], ['Fabrication', 'Mise en page, ISBN, impression : vous validez chaque épreuve.'], ['Diffusion', 'En librairie, sur ce site, dans les salons et les écoles.']].map(([t, d], i) => (
+        <li key={t} className="pr-6 pt-5"><span className="text-5xl font-extrabold text-accent">{i + 1}</span><strong className="my-1.5 block text-xl">{t}</strong><p className="font-body text-[15px] text-muted">{d}</p></li>))}</ol>
     </Section>
+
+    <Section alt><div className="flex flex-wrap gap-10">
+      <div className="flex-[1_1_300px]"><h2>Agenda</h2><p className="text-muted">Salons, dédicaces, appels à textes.</p></div>
+      <div className="flex-[2_1_600px] font-head">{site.actualites.slice(0, 4).map((a, i) => (
+        <Link key={a.slug} to={`/actualites/${a.slug}`} className="group flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#d6dce6] py-4 text-ink no-underline">
+          <span className="w-36 text-sm font-extrabold">{dateFr(a.date)}</span>
+          {a.img ? <img src={img(a.img)} alt="" loading="lazy" className="h-16 w-24 object-cover" /> : <span className={`h-16 w-24 ${['p-contes', 'p-jeunesse', 'p-romans', 'p-manuels'][i]}`} />}
+          <span className="flex-1 text-lg font-bold">{a.titre}</span><ArrowRight className="transition group-hover:translate-x-1" aria-hidden />
+        </Link>))}</div>
+    </div></Section>
   </>
 }
